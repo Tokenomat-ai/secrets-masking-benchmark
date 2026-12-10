@@ -1,0 +1,4 @@
+# The set is generated locally by scripts/build.mjs and is never committed.
+data/
+out/
+node_modules/

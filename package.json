@@ -1,0 +1,14 @@
+{
+  "name": "secrets-masking-benchmark",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A blind benchmark for tools that hide secrets in LLM / coding-agent requests: 2,802 positive examples (synthetic secrets in 270 formats) and 1,728 look-alike non-secrets, plus a scoring script.",
+  "type": "module",
+  "engines": { "node": ">=22.18" },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "verify": "node scripts/verify.mjs",
+    "formats": "node scripts/formats.mjs"
+  },
+  "license": "MIT"
+}

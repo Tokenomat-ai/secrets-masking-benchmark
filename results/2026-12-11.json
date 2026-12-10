@@ -1,0 +1,317 @@
+{
+ "benchmark": "secrets-masking-benchmark",
+ "setDigest": "8a6184f0ada76c6174cb24fe081ffe416d55262a7aefb2db56159877f9014d36",
+ "manifestDigest": "d64f3617419198416c42bd9b103beb5b5dacec0e28c55db6ca9f387ad4afb550",
+ "platform": "Windows 10 x64, Node.js 24.11.1, Python 3.11.9",
+ "metric": "hidden: share of positive examples in which every expected secret piece is gone (finding-based tools: some reported value contains it); flagged: positive examples with any finding; falsePositives: negative examples with any finding (maskers: any change other than line endings)",
+ "perFileLegend": "one character per manifest entry, in manifest order (b00001 first): positives H hidden, F flagged but not hidden, - missed; negatives X false positive, . untouched",
+ "notes": [
+  "All rows were scored on 2026-12-11 with the scripts of this repository on the same built set (digests above).",
+  "gitleaks, TruffleHog and detect-secrets are repository scanners, not request maskers, run with default rules outside the job they were designed for.",
+  "Nothing was checked against a vendor over the network: TruffleHog with --no-verification, detect-secrets with --no-verify / without verification. The detect-secrets numbers published on 2026-12-10 came from a run with its default network verification, which drops keys a vendor rejects; they are superseded by these.",
+  "The Tokenomat detector itself is not published; these are its results only. Its rules were tuned on the dev half, so only the test-half figures of the first measurement are blind; see README."
+ ],
+ "tools": [
+  {
+   "name": "Tokenomat masking, rules before any tuning on this set",
+   "date": "2026-12-11 (re-run of the code of 2026-11-16)",
+   "how": "each file sent as the text of one chat message through the masking code as it was before the set existed; the text that would reach the model is scored with `score.mjs redacted`",
+   "views": {
+    "all": {
+     "positives": 2802,
+     "hidden": 1412,
+     "flagged": 1419,
+     "negatives": 1728,
+     "falsePositives": 26
+    },
+    "with a vendor prefix": {
+     "positives": 1392,
+     "hidden": 1048,
+     "flagged": 1055,
+     "negatives": 0,
+     "falsePositives": 0
+    },
+    "without a prefix": {
+     "positives": 1410,
+     "hidden": 364,
+     "flagged": 364,
+     "negatives": 0,
+     "falsePositives": 0
+    },
+    "half: dev": {
+     "positives": 1515,
+     "hidden": 774,
+     "flagged": 775,
+     "negatives": 1008,
+     "falsePositives": 26
+    },
+    "half: test": {
+     "positives": 1287,
+     "hidden": 638,
+     "flagged": 644,
+     "negatives": 720,
+     "falsePositives": 0
+    }
+   },
+   "perFile": "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH---------HHHHHHHHHHHHHHH---HHHHHHHHHHHHHHHHHHHHHHHHHHHHHH------HHHHHHHHHHHHHHHHHHHHH-----H---HHH---------HHH------HHHHHH---------------HHHHHHHHH---HHH-H----HHHHH-------HHHH-H---HHH--------HHHHHHHHHH---------------HHH-------------HH---HHH------HHHHHHHHHHHHHHH------HHH---------HHHHHHHHHHHHHHHHHHHHHHHH--FHHH---------HHHHHHHHHHHHHHHHHH------------HHHHHHHHHHHHHHHHHHHHH------------------------------H--HHHHHHHHHHHHHHHHHHHHHHHHHHHHHH------HHH---H-HHHH---HH----------------HHHHHH------HH-HHH------HHH---H-HHHH---------HHH----HH---HHH---H-HHHH---HHH---------HHHHHHHHHHHH------------HHH--H---HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH---------------HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH---------HHHHHHHHH---H-H-HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH---------------------HHH---HHH----------HH---------HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH------------HHHHHHHHHHHHHHHHHHHHHHHHHHHHHH---------HHH---HHH-------HH---HHHHHHHHHHHHHHHHHHHHHHHH---------HHHHHHHHH---HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH---------HHHHHHHHHHHH------H-----------------------------HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH--FHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH--HHH------HHH------HHHHHHHHHHHHHHHHHHHHHHHHHHH------------------------------HHHHHHHHHHHHHHHHHHHHHHHH---------HH--------H-H--HHHHHHHHH--FHHHHHHHHHHHH-------H-HHHHHHHHHHHH-FFHHHHHHHHH-H-HHH-------------------HH--------H---H-H--HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH---HH-------HHHHHHHHHHHH---------HHHHHHHHHHHHHHHHHHH--------------H-H---HHH---H-H--------H---HH-------------H-H---HHH------------------------------------------------HHH----H-HHHHHHHHHHHH-------H-------H-----------------HHH---------HHH---HHHHHHHHH--------HH---HH---------------------------------HHHHHH------HHH---------HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHFF-HHHHHHHHHHHHHHHHHHHHHHHH------HHH---------HHH-HH----------------------------------H----------------------------H-H------------H-H-----------------------------------------------------------------H---HHH---HHHHHHHHHHHHHHH---------------H-H---HHH-----------------------------H---------HH-HH-------------------------H-----HHH------HHH-------H-------HHH---------------------H-H---HHH---------------H-----H-H---------------------HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH------------------HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH---------------------------------------------------------------------------------------HHHHHHHHH------------------------------HHHHHHHHHHHHHHHHHH------------------------------------------HHHHHHHHH------------------------------------------------------------HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH------------------------.....................................................................................................................................................................................................................................................................................................X....X......X...XX......X..X...............................................................X............X.X.X.XX.XX.XXX..X..XX.XXX.....X..X................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................"
+  },
+  {
+   "name": "Tokenomat masking, rules tuned on the dev half (first measurement; only the test half is blind)",
+   "date": "2026-12-11 (re-run of the code of 2026-11-17)",
+   "how": "same, with the masking code as it was at the first measurement, after tuning on the dev half",
+   "views": {
+    "all": {
+     "positives": 2802,
+     "hidden": 2479,
+     "flagged": 2486,
+     "negatives": 1728,
+     "falsePositives": 11
+    },
+    "with a vendor prefix": {
+     "positives": 1392,
+     "hidden": 1305,
+     "flagged": 1312,
+     "negatives": 0,
+     "falsePositives": 0
+    },
+    "without a prefix": {
+     "positives": 1410,
+     "hidden": 1174,
+     "flagged": 1174,
+     "negatives": 0,
+     "falsePositives": 0
+    },
+    "half: dev": {
+     "positives": 1515,
+     "hidden": 1362,
+     "flagged": 1363,
+     "negatives": 1008,
+     "falsePositives": 0
+    },
+    "half: test": {
+     "positives": 1287,
+     "hidden": 1117,
+     "flagged": 1123,
+     "negatives": 720,
+     "falsePositives": 11
+    }
+   },
+   "perFile": "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH--HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH-HHHHHHHHHH---HHH--HHHHHHHHHHHHHHHHHHH-H-HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH---HHHHHHHHHHHHHHHHHH---HHH-HHHHHHHHHH-HHHHHHHHHHHHHHHHHH---HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHFHHHHHHHHH---HHHHHHHHHHHHHHHHHH---H--H-HHH-HHHHHHHHHHHHHHHHHHHHHHHH-HHHHH------------HHHHHHHHHH--HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH---HHHHHHHHHHHHHHHHHHHH-HHHHHHHHHHHH--HHHHHHHHHHHHH---HHHHHHHHHHHHHHHHHHH-HHHHH-HHHHHHHHHHHHHHHHHHHHHHHHH---HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH-HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH-----HHHHHHHHHHHHHHH---HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH---HHHHHHHHHHHHHHHHHHHHH-HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH-HHH---HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH-HHHHH--HHHHHH---HHHHHHHH--H----HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHFHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH-H-HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH-HHHHHHHHHHHHHHHHHHH--HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH-HHHHHHHHHHHH-H-H--HHHHHHHHHHHFHHHHHHHHHHHHHHHHHHHH-HHHHHHHHHHHHHFFHHHHHHHHHHHHHHHHHHHHHHHHHHH----HHHHH---HHHHHHH-HHHH--HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH-HHHHHHHHHHHHHHHHHH---HHHHHHHHHHHHHHHHHHHHHHHH---------HHHHHHH-HHHHHHH-HHHHHHHHHHHHHHHHHHH-HHHHHHHHH---HHHH-HHHHHH---H---HHHHHHHHH---HHHHHH-HH-HH---HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH------HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH--HH--HHHHHH---HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHFFHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH-H-HHHHHHHHHHHHHHHHHHHHH------------H------H-HHHHHHHHH--HHHHHHHHHHHHH---H-HHHHHHHHHH--HHHHHHHHHHH-HHHHHHHHHH---HHHHHHHHHHHHHHHHHHHHH---HHHHHHHHHHHHHHHHHH--HHHHHHHHHHHHHHHHHHHHHHHHH-H-HHHHHHHHHHHHH-HHHHHHHHHH--HHHH---HHHHHHHHHHHHHHH--HHH-HHHHHHHH-HH-HHHHHHHHH---HHH-H-------HHH---HHHHHHH-HHHHHHHHHH-H-HHHHH-HHHHHHH--HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH---HHHH--HHHHHHHHHHHHH--HHHH-HHHHH-HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH-HHHHHHHHHHHHHHHH-H-HHHHHHHH-HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH-HHH-HHHHHHHHHHHHHHH---------HHHHHHH-HHHHH-HH-HHHHHHHHHHHHH------------HHHHHHHHHHHHHHHHHH------------------------------HHHHHH-HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH-HH---HHHH-HHHHHHHHHHHHHHHHHHHHHHHHHHHHHH-HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH------------................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................XX.......XX.X..X...XX...XX.........X............................................................................................................................................................................................................................................................................................................................................................................................................"
+  },
+  {
+   "name": "Tokenomat masking, current rules (changed later on 2026-11-17, unchanged since)",
+   "date": "2026-12-11",
+   "how": "each file sent as the text of one chat message through the production masking code (mode secrets); the text that would reach the model is scored with `score.mjs redacted`",
+   "views": {
+    "all": {
+     "positives": 2802,
+     "hidden": 2523,
+     "flagged": 2530,
+     "negatives": 1728,
+     "falsePositives": 0
+    },
+    "with a vendor prefix": {
+     "positives": 1392,
+     "hidden": 1326,
+     "flagged": 1333,
+     "negatives": 0,
+     "falsePositives": 0
+    },
+    "without a prefix": {
+     "positives": 1410,
+     "hidden": 1197,
+     "flagged": 1197,
+     "negatives": 0,
+     "falsePositives": 0
+    },
+    "half: dev": {
+     "positives": 1515,
+     "hidden": 1378,
+     "flagged": 1379,
+     "negatives": 1008,
+     "falsePositives": 0
+    },
+    "half: test": {
+     "positives": 1287,
+     "hidden": 1145,
+     "flagged": 1151,
+     "negatives": 720,
+     "falsePositives": 0
+    }
+   },
+   "perFile": "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH--HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH-HHHHHHHHHH---HHH--HHHHHHHHHHHHHHHHHHH-H-HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH---HHH-HHHHHHHHHH-HHHHHHHHHHHHHHHHHH---HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHFHHHHHHHHH---HHHHHHHHHHHHHHHHHH---H--HHHHHHHHHHHHHHHHHHHHHHHHHHHHHH-HHHHHHHHHHHHHHHHHHHHHHHHHHH--HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH---HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH--HHHHHHHHHHHHH---HHHHHHHHHHHHHHHHHHH-HHHHH-HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH-HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH-----HHHHHHHHHHHHHHH---HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH---HHHHHHHHHHHHHHHHHHHHH-HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH-HHH---HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH-HHHHH--HHHHHH---HHHHHHH---H----HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHFHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH-H-HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH-HHHHHHHHHHHHHHHHHHH--HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH-HHHHHHHHHHHH-H-H--HHHHHHHHHHHFHHHHHHHHHHHHHHHHHHHH-HHHHHHHHHHHHHFFHHHHHHHHHHHHHHHHHHHHHHHHHHH----HHHHH---HHHHHHH-HHHH--HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH-HHHHHHHHHHHHHHHHHH---HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH-HHHHHHH-HHHHHHHHHHHHHHHHHHH-HHHHHHHH----HHHH-HHHHHH---H---HHHHHHHHHHHHHHHHHH-HHHHH---HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH------HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH--HH--HHHHHH---HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHFFHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH-H-HHHHHHHHHHHHHHHHHHHHHHHHH-H------H------H-HHHHHHHHH--HHHHHHHHHHHHH---H-HHHH----H----HHHHHHHHHH-HHHHHHHHHH---HHHHHHHHHHHHHHHHHHHHH---HHHHHHHHHHHHHHHHHH--HHHHHHHHHHHHHHHHHHHHHHHHH-H-HH-HHHHHHHHHH-HHHHHHHHHH--HHHH---HHHHHHHHHHHHHHH--HHH-HHHHHHHH-HH-HHHHHHHHH---HHH-H---H---HHH---HHHHHHH-HHHHHHHHHH-H-HHHH--HHHHHHH--HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH-HHHHH--HHHHHHHH-HHHH--HHHH-HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH-HHHHHHHHHHHHHHHH-H-HHHHHHHH-HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH-HHH-HHHHHHHHHHHHHHH---------HHHHHHH-HHHHH-HH-HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH------------------------------HHHHHH-HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH-HH---HHHH-HHHHHHHHHHHHHHHHHHHHHHHHHHHHHH-HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH------------................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................"
+  },
+  {
+   "name": "gitleaks 8.30.1",
+   "date": "2026-12-11",
+   "how": "official release binary (windows_x64, checksum verified), default config: gitleaks dir data/blind --report-format json --report-path out/gitleaks.json --exit-code 0 --no-banner",
+   "views": {
+    "all": {
+     "positives": 2802,
+     "hidden": 1667,
+     "flagged": 1691,
+     "negatives": 1728,
+     "falsePositives": 19
+    },
+    "with a vendor prefix": {
+     "positives": 1392,
+     "hidden": 1048,
+     "flagged": 1072,
+     "negatives": 0,
+     "falsePositives": 0
+    },
+    "without a prefix": {
+     "positives": 1410,
+     "hidden": 619,
+     "flagged": 619,
+     "negatives": 0,
+     "falsePositives": 0
+    },
+    "half: dev": {
+     "positives": 1515,
+     "hidden": 876,
+     "flagged": 895,
+     "negatives": 1008,
+     "falsePositives": 9
+    },
+    "half: test": {
+     "positives": 1287,
+     "hidden": 791,
+     "flagged": 796,
+     "negatives": 720,
+     "falsePositives": 10
+    }
+   },
+   "perFile": "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH-HHHHHHHHHH------------HHHHHHHHHHHH---HHH--H-H----HH-HH-HHH---H-HHHHHHHHHH---HHHHHHH--HHHHHHHHHHHHHHH--HHHH---HHHHHHHHH---HHH---HHHHHHHHH---HHH---HHH-----HHHHHHHHHH-H-HHH---HHHHH--H----HHH---HHHHHHHHH-HHHHHHHHH-HH-H---HH-HH--HH---HHHHHH---HHHHHH-HHHHHH--HHHHHHHHHHHHHHHHHH---H-HH-HHHHHH-HHHHHHHHHHFHHH--HHHHHHHHHHHHH-------------HHHHHHHHHHHHHHHHHH---H---HH-HHHHHHHHHHHH-HHHHHHHHH-HHHHHHHHH------------H--H-H--H---HHHHHHHHH-HHHHHHHHHHHHHHHHHHHHHHHHH-HHHHHH-H-HHH---HHHHHHHHH--HH--HHHHHHHHHHHHHHHHHHHHHH--HHHHHH--HHHHHHHH--HHH--H---HHHHHHHHH---HHH---------HHH---HHH-HHHHHHHHHHHHHH---------------HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH------HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHFFHHHHHHHHHHHH--HH---HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH---HHHHHHH-HHHH---------HHHHHH--H--HH-HHHHHH-H--HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH-HHHHHHHHHHHHH-HHHHHHHHHHHH---HHHHHHHHHHHH---HHHHHH-HHHH----------HHHHHHHHHHHHHHH---HHH---HHHHHH---HHHH--HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH---HHHHH---HHHHHHHHHHHHHHHHH---HH--HHHHHH---HHHHHHHH-HHH---HHHHHH-H-HHHHHHH-HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHFHHHHHHHHHHHHHHHHHHHHH-H-----H-HHH------------HHHH-HHHHHHHHHH---HHHHHHHHH-H--H-HHH------HHHHHHHHHHHH---H---H-H--HHHHHHHHHHHHHHHHHHHHHHHHHHH---HHHHHHHHH-HH-H-H-HHHHHHHHHHHHFHHHHHHHHHHHHHHHHHHHH----HHHHHHHHHHFF-H-HHH---H-HH-HHHHHHHH-HHHH----HHHH--------H-H-H-HH--HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH----H-HH-HHHHHHHHHHHHH---HHHHHH------------------------------HHHH-HHHH---HHHHHHHHHHHHHH-HHHHH----HHH------HHHH-H---H-H-----------H-H----HHHHHH-HHHHH----H-HHHHHH-H----HHHHHHHHHHHHHH----HHHHHHHHHHHHHHHHHH------H-HHHH-H-HHHHHHHHHHHHHHH------------HHHHHH--HH-HHH--HH---HHHH-HHHH---HHHHHHH-H-HHHHHHHHHHHHHHHHH---HHHHHHHHHHHHHHHHHH------------------------HHHHHHHHHHHHHHHHHHHHHH-HHHHFFHHHHHHHHHHHHHHHH---HHHHHH--HH-HHHHHHHHHHHHHHHH-HHH--------------------------H--------HHHHHHHHH--HHH-H-HHH--H----H-HHHH---------HHH-HHHH-H-HHHHHHHHHHHHHHHHHHHHH-HHHHHHHHHHHH---HH--H-HHHHHHHHHHHHH-HHHHHHHFFFHHHHHHHHHHHHHHH-------H----------HH-HH--H------H--------------H------HH---H---------------------------------------H-----------------------HH-----H--------HH---------------H-----------------------H----H--------H-----H------------------------------------------------------------------------------------H-H-------HH-----H---------------------------------------------------------HHHH-HHHHHHHHHHHHH---H-H-H-----------------------HHHH-------------HHH---HHH----------H-----H-------------HHHHHHHHHFFFFFFFFFFFFHHHHHHHHH------------------H-H-----H------------HH--HH---------------------------------------H-----H----H--HH---H-----H------H--HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH------------------------................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................X...X...........X.XX...X..X.X......X............................................................................................................................................................................................................................................................................................................................................................................................................XX.......XX.X..X...XX....X.........X............................................................................................................................................................................................................................................................................................................................................................................................................"
+  },
+  {
+   "name": "TruffleHog 3.99.9",
+   "date": "2026-12-11",
+   "how": "official release binary (windows_amd64, checksum verified): trufflehog filesystem data/blind --json --no-verification --no-update --results=verified,unknown,unverified",
+   "views": {
+    "all": {
+     "positives": 2802,
+     "hidden": 858,
+     "flagged": 923,
+     "negatives": 1728,
+     "falsePositives": 16
+    },
+    "with a vendor prefix": {
+     "positives": 1392,
+     "hidden": 639,
+     "flagged": 667,
+     "negatives": 0,
+     "falsePositives": 0
+    },
+    "without a prefix": {
+     "positives": 1410,
+     "hidden": 219,
+     "flagged": 256,
+     "negatives": 0,
+     "falsePositives": 0
+    },
+    "half: dev": {
+     "positives": 1515,
+     "hidden": 447,
+     "flagged": 485,
+     "negatives": 1008,
+     "falsePositives": 9
+    },
+    "half: test": {
+     "positives": 1287,
+     "hidden": 411,
+     "flagged": 438,
+     "negatives": 720,
+     "falsePositives": 7
+    }
+   },
+   "perFile": "HHHHHHHHHHHHHHHHHHFHHHHHHHH---------HHHHHHHHHHHHHHHHHHHHH------------------------HHHFFFHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH------------HHHHHHHHHHHHHHHHHHHHH---------HHHHHHHHHHHHHHHHH-HHH------------HHHHHHHHH------------------------------------------------HHHHHH-HH---HHHHHH---HHH-HHHHHHHH---------------------------------------HHHHHHHHH------------HHHFFFHHH------------------HHHHHHHHH------------HHHHHHHHHHHH-----------------------------------H------HHHHHHHHHHHHHHHHHHHHH------------------------------------------------------HHHHHHHHH------------------HHH---HHHHHHHHHHHHHHHHHH---HHH------H-HHHHHHHHHHHHH---------------------------------HHHHHHHHHHHH---------HHHHHHHHHHHHHHHHHHHHH------HHH------------HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH---------HHHHHHHHHHH-------------------FFFFFF----FF---------------------HHHHHHHHHHHHHHHHHH------------HHHHHHHHHHHHHHHHHHHHH---------HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH------HHHHHHHHH---HHHHHH---------------------HHHHHHHHH------------HHHHHHHHH-HHHHHHHHHHHFFFHHHHHHHHHHHHHHHHHH------------HHHHHHHHH---------------------HHHH-H-H--------------------------------------HH--HHHH---------------------------HHHHHHHHHHHHHHHHHHHHH----------------------------H-HHH---------HHHHHHHHHHHHHHHHHH------------------------------HHHHHHHHHHHH------------------------------------HFHHHHHHHFFFHHHHHHHHHHHHH-HHHHHHHHHHHHHHHH------------------------HHHHH-HHH---FF--------H--------------HHHHHHHHHHHHHHHHH------------------------HHHHHHHHHHHH--------------------H---HHH---------------------------------------------------H-----HHHFFF---HH-HHH------------HHH---------------------------HHHHHHHHHHHH------HHHHHHHHHHHH------------------------------------------HHHHHHHHH---------H-HHHHH-HHHHHH-H-HH-----HHHHHH---------------------------------------------------------------------------------------HHHHHHFFFHHH------------------------------HHHHHHHHH--------------------------------------------------------------------------------------------------------------------------------------H---------------------HHHFFFHHH---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------H-H-H--HH------------F-H-F-HFFFHF---------------------HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH------------------FFFHFFHHHH----F---FHHFHFHHHHHHHHFHFFHFH----------------------------------------------------------------F-------------------------------------------------------------HHHHHHHHHFFF---HHH------------------------------------------------------------------------------------------------------FFFFFFFFF------------HHHHHHHHH---------------------------------------------------------------------------------------------------------.....................................................................................................................................................................................................................................X.X.X......X..X..XX.X.X...........................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................X.X.X.XX..............X.X................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................"
+  },
+  {
+   "name": "detect-secrets 1.5.0, found values (main row)",
+   "date": "2026-12-11",
+   "how": "PyPI, default plugins and filters, no network verification: python scripts/detect-secrets-values.py data/blind out/detect-secrets-values.json; scored with `score.mjs findings` (containment, as gitleaks and TruffleHog)",
+   "views": {
+    "all": {
+     "positives": 2802,
+     "hidden": 1038,
+     "flagged": 1285,
+     "negatives": 1728,
+     "falsePositives": 337
+    },
+    "with a vendor prefix": {
+     "positives": 1392,
+     "hidden": 497,
+     "flagged": 729,
+     "negatives": 0,
+     "falsePositives": 0
+    },
+    "without a prefix": {
+     "positives": 1410,
+     "hidden": 541,
+     "flagged": 556,
+     "negatives": 0,
+     "falsePositives": 0
+    },
+    "half: dev": {
+     "positives": 1515,
+     "hidden": 501,
+     "flagged": 675,
+     "negatives": 1008,
+     "falsePositives": 187
+    },
+    "half: test": {
+     "positives": 1287,
+     "hidden": 537,
+     "flagged": 610,
+     "negatives": 720,
+     "falsePositives": 150
+    }
+   },
+   "perFile": "-F-HHHHHHHHHHHHHHH---HHH---F--FFHHHHHHHHHHHHH---------HHH---HHH--HHHHHHHHHH----H----------------------HHH---HHHHH----HHH------HHH---------HHH---HHH---HHH---HHH-HHHHH---H-H-------HHH-H---------HHH---F--HH-HHHHHH---HHH---HHHH-HH-----HHH-HH---HHHH-----------------HHHHHHHHHHHH---HHH-------HH---H-HHHH-HH----HHHHHHHHHHHHHH---HHHHHHHHHHHH---FFFFFFFFF---H--H---H----------HH--H----FFFFFFFFF---HHH---------HHHHHHHHHHHHHHHHHHHHHHHHHHH---------HH----------HH---H------------H-----------------------HHH--HHHHH---------HH--H-HH---------HHHH-H--------H------HHHHHH-----------------F------------------------------HHHHHH---HHHFFFFFF-F-HFF-----------F---HHHHHH------------------------------HHH---H-----------HH-------HHHHHHFFFHHHHHHFFFFFFHHHHHHHFFFFFHHHHHHHHHFFFHFHFFFHHHHHHHHH---HH--HHHHHHH---HFFFHHFFFHFFFFFFFHFFFHHHHHHHHHHFFFFFFFFFFFFHHHHHH---H---H----HHH---------HHH-HHHH----HHH---HHH---------------H-HHHHHHHHHHHHH---HHH---HHHHHHHHHHHH-HHHHH----HHHH-HHHHHH----HF--------------------F---HHH---HHHHHH---HHH---HHH---HHH---HHH------HHH----H----------------H-H-HH-------HHHHH---------------------------------HHH------H-H-------H---H------------------F--H-H---------------------H--HHH---FHHHHHFHFFFFFFFHHHFFF---HHH---HHH------------------HH-HHHHHHHHHFFF-HHFFF-------HH---HHHHHHHHHHH--HHHHHHHH--HH-H-----H---HHHHHHHHHHHH---H-----HHHHHHHH--HH------HHHHHHHHH--FHH----HHHH-HHHHHH----HHHHHHHHH------------------HHH--H---------------HHH---H-H---HHHHH----HHHHHHHHHHHHHHHHHH-----------HHHH--H--HHHHHHHHHHHHHHHHFFFFFFFFF---------HHHHHHHHH---------HHHHHH---H-H---HHHHHHHHH---HH-HHH---HHH----------HH---------------H-H-H-HHH---H-HHHH---HHH----H--H-HHH---------------------------HHHH-HHHHHHHHHH------HHHHHH----FF-------HHH-HHHHHHHHHHHHHHH-HHH------HH-HHH-------H-HHH---HHHHHH---HHHHHHF-F---HHHHHH---HHHHHH-HHHHHHHHHHHHHHHHHHHHHHHHHH---HHH---HHH---HHHHHHHHHHHH--H-------------H--H----H-H------H-----H---FH--HHHHHHHHHH-------HHHHHHHHH------H-----------------HHHHH-H-----HHHH-H--HHH------HHH---------HHH-----H---HHHH--HHH-----HHHHHHHHHH---HHHHHH---HHHH--HHHHHH---------HHHFFF---FFFFFFFFFFFFFFH-H----H-HHHH------H-HH--H-H---HH------H---HHHHHH---------HHH-H----------H--HHH---HHH---------HHH----H-HH-H-HH-H--HHH-------HH-H-HHHH---HHHH-HHH-HHH-H-H-----HFFHHHHHH------------H-HHHHHHHHHH-----HHHH-HH--HH-HHHH-HH---------HHH-----H--HHH--H-------F-FHH--H--H-HHF-------------------------------FF---------H-H--HH-HH------H----H----HH-H---H-H-HH-H-HHHHHHHH-H--H-H-------------------------F-H--------------HHH------------------HHHHH----HHHF--------------HHH---------------------------------FFFFFFFFF---H-HHHH------------------------------HHHHHH---HHH---------------------HHHHHH-HH---HHH---HHH---------HHH---HHH---------FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF------F-F---FFFFFFFFFFFFFFFFFF-------------F----HHH---...X.........X..XXX.X...X......X....X.......XX...............XX.................X.......X.....X..................X.....X.................X..X................................................................................................................X.................X...X....X.X.X...X.X...X.X.XX........XXX..X.....X.............................X..........X.XXXXX...XXXXXX.X...X..X.XXXX..X...XX...X.XX.X.XX.X.XX..XX.XXX..X..XX...............................................X.......X............XX...X.XXX.XXXXXXXXXXXX.XXXX.XXX..X...X.XX..........................................................................X...XX.XXXX...X.XXXX.X..X...X.X.XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX.............................................................................X.X.....X......................X.....X..........X....X.................................................X.XX.XX..XXXX.X.XXX...XX.XXXX.XXX..XXX....XX..X..X...X......XX....X.............................................................................................................................................................................................................................XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX.....................................XX.X.X.X.X.X...X..X..X.XXX.......X......................................X.....X.....XX.......X.X...XXX..X...............X...X.......X.....XX......X....X..X....X......X..........X..................................................................................................................XX.XX.XX.X.XX....X..X.XX..XX........................................XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX...........X............XX....X.X....XXX..XX.....X......X......X.......X...................................."
+  },
+  {
+   "name": "detect-secrets 1.5.0, baseline hashes",
+   "date": "2026-12-11",
+   "how": "cd data/blind && detect-secrets scan --all-files --no-verify . ; scored with `score.mjs detect-secrets` (exact SHA-1 match of the found value, stricter)",
+   "views": {
+    "all": {
+     "positives": 2802,
+     "hidden": 941,
+     "flagged": 1285,
+     "negatives": 1728,
+     "falsePositives": 337
+    },
+    "with a vendor prefix": {
+     "positives": 1392,
+     "hidden": 441,
+     "flagged": 729,
+     "negatives": 0,
+     "falsePositives": 0
+    },
+    "without a prefix": {
+     "positives": 1410,
+     "hidden": 500,
+     "flagged": 556,
+     "negatives": 0,
+     "falsePositives": 0
+    },
+    "half: dev": {
+     "positives": 1515,
+     "hidden": 463,
+     "flagged": 675,
+     "negatives": 1008,
+     "falsePositives": 187
+    },
+    "half: test": {
+     "positives": 1287,
+     "hidden": 478,
+     "flagged": 610,
+     "negatives": 720,
+     "falsePositives": 150
+    }
+   },
+   "perFile": "-F-HHHHHHHHHHHHHHH---HHH---F--FFHHHHHHHFFFHHH---------HHH---HHH--HHHHHHHHHH----H----------------------HHH---HHHHH----HHH------HHH---------HHH---HHH---HHH---HHH-HHHHH---H-H-------HHH-H---------HHH---F--HH-HHHHHH---HHH---HHHH-HH-----HHH-HH---HHHH-----------------HHHHHHHHHHHH---HHH-------HH---H-HHHH-HH----HHHHHHHHHHHHHH---HHHHHHFFFHHH---FFFFFFFFF---H--H---H----------HH--H----FFFFFFFFF---HHH---------HHHHHHFFFFFFFFFFFFFFFFFFFFF---------FF----------HH---H------------H-----------------------HHH--HHHHH---------HH--H-HH---------HHHH-H--------H------HHHHHH-----------------F------------------------------FFFHHH---HHHFFFFFF-F-HFF-----------F---HHHHHH------------------------------HHH---H-----------HH-------HHHHHHFFFFFFHHHFFFFFFHHHHHHHFFFFFHHHHHHHHHFFFHFHFFFHHHHHHHHH---HH--HHHHHHH---HFFFHHFFFHFFFFFFFHFFFHHHHHHHHHHFFFFFFFFFFFFHHHHHH---H---H----HHH---------HHH-HHHH----HHH---HHH---------------H-HHHHHHHHHHHHH---HHH---HHHHHHHFFHHH-HHFFF----HHFF-HHHHHH----FF--------------------F---HHH---HHHHHH---HHH---HHH---FFF---HHH------HHH----H----------------H-H-HH-------HHFFF---------------------------------HHH------H-H-------H---H------------------F--H-H---------------------H--HHH---FHHFHHFHFFFFFFFHHHFFF---HHH---HHH------------------HH-HHHHHHHHHFFF-HHFFF-------HH---HHHHFHHHHHH--HHHHHHHH--HH-H-----H---FHHHHHHHHHHH---H-----HHHHHHHH--HH------HHHHHHHHH--FHH----HHHH-HHHHHH----HHHHHHHHH------------------HHF--H---------------FHH---H-H---HHHHH----HHHHHHHHHHHHHHHHHH-----------FHHH--H--HHHHFFFFFFFFFFFFFFFFFFFFF---------HHHHHHHHH---------HHHHHH---H-H---HHHHHHHHH---HH-HHH---HHH----------FH---------------H-H-H-HHH---H-HHHH---HHH----F--H-FHH---------------------------HHHH-HHHHHHHHHH------HHHHHH----FF-------HHH-HHHHHHHHHHHHHHH-FFF------HH-HHH-------H-HHH---HHHHHH---HFHHHHF-F---HHHHHH---HHHHHH-HHHHHHHHHHHHHHHHHHHHFFFHHH---FHH---HHH---HHHHHHHFFHHH--H-------------H--H----H-H------H-----H---FF--HHHHHHHHHH-------HHFFFHHHH------H-----------------HHHHH-H-----HHHH-F--HHH------HHH---------HHH-----H---HHHH--HHH-----HHHHHHHHFH---HHHHHH---HHHH--HHHHHF---------HHHFFF---FFFFFFFFFFFFFFH-H----H-HHHH------H-HH--H-H---HH------H---HHHHHH---------HHH-H----------H--HHH---HHH---------HHH----H-HH-H-HH-H--HHH-------HH-H-HHHH---HHHH-HHH-HHH-H-H-----FFFHHHHHH------------H-HHFHHHHHHH-----HHHH-HH--HH-HFHH-HH---------HHH-----H--HHF--H-------F-FHH--H--H-HHF-------------------------------FF---------H-H--HH-HH------H----H----HH-H---H-H-HH-H-HHHHHHHH-H--H-H-------------------------F-H--------------HHH------------------FFFHH----HHHF--------------HHH---------------------------------FFFFFFFFF---H-HHHH------------------------------HHHHHH---HHH---------------------HHHHHH-HH---HHH---HHH---------HHH---HHH---------FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF------F-F---FFFFFFFFFFFFFFFFFF-------------F----FFF---...X.........X..XXX.X...X......X....X.......XX...............XX.................X.......X.....X..................X.....X.................X..X................................................................................................................X.................X...X....X.X.X...X.X...X.X.XX........XXX..X.....X.............................X..........X.XXXXX...XXXXXX.X...X..X.XXXX..X...XX...X.XX.X.XX.X.XX..XX.XXX..X..XX...............................................X.......X............XX...X.XXX.XXXXXXXXXXXX.XXXX.XXX..X...X.XX..........................................................................X...XX.XXXX...X.XXXX.X..X...X.X.XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX.............................................................................X.X.....X......................X.....X..........X....X.................................................X.XX.XX..XXXX.X.XXX...XX.XXXX.XXX..XXX....XX..X..X...X......XX....X.............................................................................................................................................................................................................................XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX.....................................XX.X.X.X.X.X...X..X..X.XXX.......X......................................X.....X.....XX.......X.X...XXX..X...............X...X.......X.....XX......X....X..X....X......X..........X..................................................................................................................XX.XX.XX.X.XX....X..X.XX..XX........................................XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX...........X............XX....X.X....XXX..XX.....X......X......X.......X...................................."
+  }
+ ]
+}
